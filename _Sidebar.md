@@ -1,5 +1,5 @@
 # Getting Help
-* [Frequently asked questions](https://github.com/intel-hadoop/wiki/Frequently-asked-questions)
+* [Frequently asked questions](https://github.com/intel-hadoop/gearpump/wiki/Frequently-Asked-Questions)
 * [GearPump Google Group](https://groups.google.com/forum/#!forum/gearpump-user)
 * [File an issue](https://github.com/intel-hadoop/gearpump/issues)
 
