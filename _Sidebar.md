@@ -12,4 +12,3 @@
 
 # Implementation Details
 * [Actor Hierarchy](https://github.com/intel-hadoop/gearpump/wiki/Actor-Hierarchy)
-* [Transaction](https://github.com/intel-hadoop/gearpump/wiki/Transaction)
