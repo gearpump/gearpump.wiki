@@ -1,5 +1,3 @@
-## Metrics and Dashboard
-
 Gearpump use Graphite for the metrics dashboard. By default, metrics is disabled. If you want to use metrics, you need to install a graphite to get the metrics.
 
 After that, you need to configure the `core/src/main/resources/reference.conf`
