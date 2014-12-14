@@ -5,8 +5,7 @@
 
 # Documentation
 * [Build](https://github.com/intel-hadoop/gearpump/wiki/Build)
-* [Master HA](https://github.com/intel-hadoop/gearpump/wiki/Master-HA)
-* [Examples](https://github.com/intel-hadoop/gearpump/wiki/Examples)
+* [Run Examples](https://github.com/intel-hadoop/gearpump/wiki/Run-Examples)
 * [Metrics and Dashboard](https://github.com/intel-hadoop/gearpump/wiki/Metrics-and-Dashboard)
 * [Serialization](https://github.com/intel-hadoop/gearpump/wiki/Serialization)
 * [DAG API](https://github.com/intel-hadoop/gearpump/wiki/DAG-API)
