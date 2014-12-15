@@ -12,14 +12,14 @@
   ```
   This will generate test coverage reports for each component under its `target/jacoco/html/index.html`.
 
-##How to Package for distribution
+###How to Package for distribution
   ```bash
   ## Package Gearpump
   sbt clean pack-archive
   ```
-  This will produce `target/gearpump${version}.tar.gz` which contains the `./bin` and `./lib` files.
+  This will produce `target/gearpump-$VERSION.tar.gz` which contains the `./bin` and `./lib` files.
 
-##How to Install to /usr/local
+###How to Install to /usr/local
   ```bash
   ## Run Build step above
   cd target/pack
