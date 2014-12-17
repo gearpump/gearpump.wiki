@@ -10,12 +10,12 @@
 
    * Run WordCount example
   ```bash
-  ./target/pack/bin/gear app -jar ./examples/wordcount/target/pack/lib/gearpump-examples-wordcount-0.2-SNAPSHOT.jar org.apache.gearpump.streaming.examples.wordcount.WordCount -master 127.0.0.1:3000
+  ./target/pack/bin/gear app -jar ./examples/wordcount/target/pack/lib/gearpump-examples-wordcount-$VERSION.jar org.apache.gearpump.streaming.examples.wordcount.WordCount -master 127.0.0.1:3000
   ```
 
   * Run SOL example
   ```bash
-  ./target/pack/bin/gear app -jar ./examples/sol/target/pack/lib/gearpump-examples-sol-0.2-SNAPSHOT.jar org.apache.gearpump.streaming.examples.sol.SOL -master 127.0.0.1:3000
+  ./target/pack/bin/gear app -jar ./examples/sol/target/pack/lib/gearpump-examples-$VERSION.jar org.apache.gearpump.streaming.examples.sol.SOL -master 127.0.0.1:3000
   ```
 
   * [Run Fsio example](https://github.com/intel-hadoop/gearpump/tree/master/examples/fsio)
@@ -52,7 +52,7 @@
 5. Distribute the application jar to the client node, then start a Client Example
   ```bash
   ## Run WordCount example
-  bin/gear app -jar application/jar/path/gearmp-examples-wordcount-0.2-SNAPSHOT.jar org.apache.gearpump.streaming.examples.wordcount.WordCount -master 127.0.0.1:3000
+  bin/gear app -jar application/jar/path/gearmp-examples-wordcount-$VERSION.jar org.apache.gearpump.streaming.examples.wordcount.WordCount -master 127.0.0.1:3000
   ```
 
 ###Master HA
