@@ -11,6 +11,7 @@
 * [Metrics and Dashboard](https://github.com/intel-hadoop/gearpump/wiki/Metrics-and-Dashboard)
 * [Serialization](https://github.com/intel-hadoop/gearpump/wiki/Serialization)
 * [DAG API](https://github.com/intel-hadoop/gearpump/wiki/DAG-API)
+* [How we do benchmark](https://github.com/intel-hadoop/gearpump/wiki/How-we-do-benchmark)
 
 # Implementation Details
 * [Actor Hierarchy](https://github.com/intel-hadoop/gearpump/wiki/Actor-Hierarchy)
