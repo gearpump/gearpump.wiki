@@ -3,19 +3,18 @@
   ## Build Gearpump
   sbt clean publishLocal pack
   ```
-  This will generate scripts under `core/target/pack/bin`, `examples/target/pack/bin` and `rest/target/pack/bin`.
+  This will generate package folder under target/pack/
 
 ###How to test
   ```bash
   ## Build Gearpump
-  sbt clean jacoco:cover
+  sbt clean test
   ```
-  This will generate test coverage reports for each component under its `target/jacoco/html/index.html`.
 
 ###How to Package for distribution
   ```bash
   ## Package Gearpump
-  sbt clean pack-archive
+  sbt assembly clean packArchive
   ```
   This will produce `target/gearpump-$VERSION.tar.gz` which contains the `./bin` and `./lib` files.
 
