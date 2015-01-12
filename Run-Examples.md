@@ -130,4 +130,4 @@ We allow to start master on multiple nodes. For example, if we start master on 5
   bin/master -ip node3 -port 3000
   ```  
 
-3. You can kill any node, the master HA will take effect. It can take up to 15 seconds for master node to fail-over. You can change the fail-over timeout time by setting "master.akka.cluster.auto-down-unreachable-after"
+3. You can kill any node, the master HA will take effect. It can take up to 15 seconds for master node to fail-over. You can change the fail-over timeout time by setting `master.akka.cluster.auto-down-unreachable-after`
