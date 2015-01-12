@@ -7,24 +7,24 @@ An application is a Directed Acyclic Graph (DAG) of processors (Please refer to 
 In the Split processor, we simply split a predefined text (the content is simplified for conciseness) and send out each split word to Sum.
 
 ```scala
-class Split(conf : Configs) extends TaskActor(conf) {
+class Split(taskContext : TaskContext, conf: UserConfig) extends TaskActor(taskContext, conf) {
 
-  private val txt =
-    """some text
-    """.stripMargin
-
-  override def onStart(taskContext : TaskContext) : Unit = {
+  override def onStart(startTime : StartTime) : Unit = {
     self ! Message("start")
   }
 
   override def onNext(msg : Message) : Unit = {
-    txt.lines.foreach { line =>
+    Split.TEXT_TO_SPLIT.lines.foreach { line =>
       line.split(" ").foreach { msg =>
         output(new Message(msg, System.currentTimeMillis()))
       }
     }
     self ! Message("continue", System.currentTimeMillis())
   }
+}
+
+object Split {
+  val TEXT_TO_SPLIT = "some text"
 }
 ```
 
@@ -35,8 +35,8 @@ Like Split, every processor extends a `TaskActor`. It should have only a `Config
 The structure of Sum processor looks much alike. Sum does not need to send messages to itself since it will receive messages from Split. 
 
 ```scala
-class Sum (conf : Configs) extends TaskActor(conf) {
-  import org.apache.gearpump.streaming.examples.wordcount.Sum._
+class Sum (taskContext : TaskContext, conf: UserConfig) extends TaskActor(taskContext, conf) {
+  import org.apache.gearpump.streaming.ConfigsHelper._
 
   private val map : mutable.HashMap[String, Long] = new mutable.HashMap[String, Long]()
 
@@ -46,7 +46,7 @@ class Sum (conf : Configs) extends TaskActor(conf) {
 
   private var scheduler : Cancellable = null
 
-  override def onStart(taskContext : TaskContext) : Unit = {
+  override def onStart(startTime : StartTime) : Unit = {
     import context.dispatcher
     scheduler = context.system.scheduler.schedule(new FiniteDuration(5, TimeUnit.SECONDS),
       new FiniteDuration(5, TimeUnit.SECONDS))(reportWordCount)
@@ -67,7 +67,7 @@ class Sum (conf : Configs) extends TaskActor(conf) {
 
   def reportWordCount() : Unit = {
     val current : Long = System.currentTimeMillis()
-    LOG.info(s"Task $taskId Throughput: ${(wordCount - snapShotWordCount, (current - snapShotTime) / 1000)} (words, second)")
+    LOG.info(s"Task ${taskContext.taskId} Throughput: ${(wordCount - snapShotWordCount, (current - snapShotTime) / 1000)} (words, second)")
     snapShotWordCount = wordCount
     snapShotTime = current
   }
@@ -98,26 +98,33 @@ Now, we are able to write our application class, weaving the above components to
 The application class extends `ParseArguments` and `Starter`, which provide boilerplates for parsing command line arguments, and launch and shutdown applications.
 
 ```scala
-class WordCount extends Starter with ArgumentsParser {
-  private val LOG: Logger = LoggerFactory.getLogger(classOf[WordCount])
+object WordCount extends App with ArgumentsParser {
+  private val LOG: Logger = LogUtil.getLogger(getClass)
+  val RUN_FOR_EVER = -1
 
   override val options: Array[(String, CLIOption[Any])] = Array(
     "master" -> CLIOption[String]("<host1:port1,host2:port2,host3:port3>", required = true),
     "split" -> CLIOption[Int]("<how many split tasks>", required = false, defaultValue = Some(4)),
     "sum" -> CLIOption[Int]("<how many sum tasks>", required = false, defaultValue = Some(4)),
-    "runseconds"-> CLIOption[Int]("<how long to run this example>", required = false, defaultValue = Some(60))
+    "runseconds"-> CLIOption[Int]("<how long to run this example, set to -1 if run forever>", required = false, defaultValue = Some(60))
   )
 
-  override def application(config: ParseResult) : AppDescription = {
+  def application(config: ParseResult) : AppDescription = {
     val splitNum = config.getInt("split")
     val sumNum = config.getInt("sum")
-    val appConfig = Configs(Configs.SYSTEM_DEFAULT_CONFIG)
     val partitioner = new HashPartitioner()
-    val split = TaskDescription(classOf[Split].getCanonicalName, splitNum)
-    val sum = TaskDescription(classOf[Sum].getCanonicalName, sumNum)
-    val app = AppDescription("wordCount", classOf[AppMaster].getCanonicalName, appConfig, Graph(split ~ partitioner ~> sum))
+    val split = TaskDescription(classOf[Split].getName, splitNum)
+    val sum = TaskDescription(classOf[Sum].getName, sumNum)
+    val app = AppDescription("wordCount", classOf[AppMaster].getName, UserConfig.empty, Graph(split ~ partitioner ~> sum))
     app
   }
+
+  val config = parse(args)
+  val context = ClientContext(config.getString("master"))
+  val appId = context.submit(application(config))
+  Thread.sleep(config.getInt("runseconds") * 1000)
+  context.shutdown(appId)
+  context.close()
 }
 ```
 
