@@ -10,12 +10,12 @@
 
    * Run WordCount example
   ```bash
-  ./target/pack/bin/gear app -jar ./examples/gearpump-examples-assembly-$VERSION.jar org.apache.gearpump.streaming.examples.wordcount.WordCount -master 127.0.0.1:3000
+  ./target/pack/bin/gear app -jar ./examples/$SCALA_VERSION_MAJOR/gearpump-examples-assembly-$VERSION.jar org.apache.gearpump.streaming.examples.wordcount.WordCount -master 127.0.0.1:3000
   ```
 
   * Run SOL example
   ```bash
-  ./target/pack/bin/gear app -jar ./examples/gearpump-examples-assembly-$VERSION.jar org.apache.gearpump.streaming.examples.sol.SOL -master 127.0.0.1:3000
+  ./target/pack/bin/gear app -jar ./examples/$SCALA_VERSION_MAJOR/gearpump-examples-assembly-$VERSION.jar org.apache.gearpump.streaming.examples.sol.SOL -master 127.0.0.1:3000
   ```
 
   * [Run Fsio example](https://github.com/intel-hadoop/gearpump/tree/master/examples/fsio)
