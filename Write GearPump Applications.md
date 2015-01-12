@@ -28,11 +28,11 @@ object Split {
 }
 ```
 
-Like Split, every processor extends a `TaskActor`. It should have only a `Configs` constructor parameter which is passed to `TaskActor`, and override the `onStart` and `onNext` methods. The `onStart` method is called once before any message comes in and could be used to initialization; `onNext` method is called for every incoming message and that's where the real processing logic lies. Note that GearPump employs the message-driven model and that's why Split sends itself a message at the end of `onStart` and `onNext` to trigger next message processing.
+Like Split, every processor extends a `TaskActor`.  The `onStart` method is called once before any message comes in; `onNext` method is called to process every incoming message. Note that GearPump employs the message-driven model and that's why Split sends itself a message at the end of `onStart` and `onNext` to trigger next message processing.
 
 ###Sum Processor
 
-The structure of Sum processor looks much alike. Sum does not need to send messages to itself since it will receive messages from Split. 
+The structure of Sum processor looks much alike. Sum does not need to send messages to itself since it receives messages from Split. 
 
 ```scala
 class Sum (taskContext : TaskContext, conf: UserConfig) extends TaskActor(taskContext, conf) {
@@ -95,7 +95,7 @@ trait Partitioner extends Serializable {
 
 Now, we are able to write our application class, weaving the above components together.
 
-The application class extends `ParseArguments` and `Starter`, which provide boilerplates for parsing command line arguments, and launch and shutdown applications.
+The application class extends `App` and `ArgumentsParser which make it easier to parse arguments and run main functions.
 
 ```scala
 object WordCount extends App with ArgumentsParser {
@@ -130,4 +130,4 @@ object WordCount extends App with ArgumentsParser {
 
 We override `options` value and define an array of command line arguments to parse. We want application users to pass in masters' hosts and ports, the parallelism of split and sum tasks, and how long to run the example. We also specify whether an option is `required` and provide `defaultValue` for some arguments.
 
-We override `application` method and define a topology. Given the `ParseResult` of command line arguments, we create `TaskDescription`s for Split and Sum processors, and connect them with `HashPartitioner` using DAG API. The graph is wrapper in an `AppDescrition` , which is finally submit to master.
+Given the `ParseResult` of command line arguments, we create `TaskDescription`s for Split and Sum processors, and connect them with `HashPartitioner` using DAG API. The graph is wrapped in an `AppDescrition` , which is finally submit to master.
