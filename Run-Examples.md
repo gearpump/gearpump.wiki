@@ -1,21 +1,30 @@
 ###Local Mode
+1. Build 
+  ```bash
+  sbt clean publishLocal pack
+  ```
 
-1. Start Local Cluster in same process
+2. Start Local Cluster in same process
   ```bash
   ## By default, it will create 4 workers
   ./target/pack/bin/local -port 3000
   ```
 
-2. Start an Example
+3. Start an Example
 
    * Run WordCount example
   ```bash
-  ./target/pack/bin/gear app -jar ./examples/$SCALA_VERSION_MAJOR/gearpump-examples-assembly-$VERSION.jar org.apache.gearpump.streaming.examples.wordcount.WordCount -master 127.0.0.1:3000
+  ./target/pack/bin/gear app -jar ./examples/wordcount/target/scala-${SCALA_VERSION_MAJOR}/gearpump-examples-wordcount_${SCALA_VERSION_MAJOR}-${VERSION}.jar org.apache.gearpump.streaming.examples.wordcount.WordCount -master 127.0.0.1:3000
   ```
 
   * Run SOL example
   ```bash
-  ./target/pack/bin/gear app -jar ./examples/$SCALA_VERSION_MAJOR/gearpump-examples-assembly-$VERSION.jar org.apache.gearpump.streaming.examples.sol.SOL -master 127.0.0.1:3000
+  ./target/pack/bin/gear app -jar ./examples/sol/target/scala-${SCALA_VERSION_MAJOR}/gearpump-examples-sol_${SCALA_VERSION_MAJOR}-${VERSION}.jar org.apache.gearpump.streaming.examples.sol.SOL -master 127.0.0.1:3000
+  ```
+
+  * Run complexdag example
+  ```bash
+  ./target/pack/bin/gear app -jar ./examples/complexdag/target/scala-${SCALA_VERSION_MAJOR}/gearpump-examples-complexdag_${SCALA_VERSION_MAJOR}-${VERSION}.jar org.apache.gearpump.streaming.examples.complexdag.Dag -master 127.0.0.1:3000
   ```
 
   * [Run Fsio example](https://github.com/intel-hadoop/gearpump/tree/master/examples/fsio)
