@@ -351,6 +351,111 @@ We override `options` value and define an array of command line arguments to par
 
 Given the `ParseResult` of command line arguments, we create `TaskDescription`s for Split and Sum processors, and connect them with `HashPartitioner` using DAG API. The graph is wrapped in an `AppDescrition` , which is finally submit to master.
 
+# Metrics
+
+We use codahale metrics library. Gearpump support to use Graphite to visualize the metrics data. Metrics is disabled by default. To use it, you need to configure the `core/src/main/resources/reference.conf`
+
+  ```
+  gearpump.metrics.enabled = true         ## Default is false, thus metrics is not enabled.
+  gearpump.metrics.graphite.host = "your actual graphite host name or ip"  
+  gearpump.metrics.graphite.port = 2003   ## Your graphite port
+  gearpump.metrics.sample.rate = 10       ## this means we will sample 1 message for every 10 messages
+  ```
+  
+For guide about how to install and configure Graphite, please check the Graphite website http://graphite.wikidot.com/.	For guide about how to use Grafana, please check guide in [doc/dashboard/README.md](doc/dashboard/README.md)
+
+Here is how it looks like for grafana dashboard:
+
+![](https://raw.githubusercontent.com/intel-hadoop/gearpump/master/doc/dashboard.png)
+
+# Serialization
+
+We use library [kryo](https://github.com/EsotericSoftware/kryo) and [akka-kryo library](https://github.com/romix/akka-kryo-serialization). If you have cutomized the Message, you need to define the serializer explicitly.
+
+The configuration for serialization is in gear.conf:
+
+```
+gearpump {
+  serializers {
+    "org.apache.gearpump.Message" = "org.apache.gearpump.streaming.MessageSerializer"
+    "org.apache.gearpump.streaming.task.AckRequest" = "org.apache.gearpump.streaming.AckRequestSerializer"
+    "org.apache.gearpump.streaming.task.Ack" = "org.apache.gearpump.streaming.AckSerializer"
+
+    ## Use default serializer for this type
+    "scala.Tuple2" = ""
+  }
+}
+```
+
+akka-kryo-serialization has built-in support for many data types.
+
+```
+
+# gearpump types
+Message
+AckRequest
+Ack
+
+# akka types
+akka.actor.ActorRef
+
+# scala types
+scala.Enumeration#Value
+scala.collection.mutable.Map[_, _]
+scala.collection.immutable.SortedMap[_, _]
+scala.collection.immutable.Map[_, _]
+scala.collection.immutable.SortedSet[_]
+scala.collection.immutable.Set[_]
+scala.collection.mutable.SortedSet[_]
+scala.collection.mutable.Set[_]
+scala.collection.generic.MapFactory[scala.collection.Map]
+scala.collection.generic.SetFactory[scala.collection.Set]
+scala.collection.Traversable[_]
+Tuple2
+Tuple3
+
+
+# java complex types
+byte[]
+char[]
+short[]
+int[]
+long[]
+float[]
+double[]
+boolean[]
+String[]
+Object[]
+BigInteger
+BigDecimal
+Class
+Date
+Enum
+EnumSet
+Currency
+StringBuffer
+StringBuilder
+TreeSet
+Collection
+TreeMap
+Map
+TimeZone
+Calendar
+Locale
+
+## Primitive types
+int
+String
+float
+boolean
+byte
+char
+short
+long
+double
+void
+```
+
 # Benchmark
 
 ## How do we do benchmark?
