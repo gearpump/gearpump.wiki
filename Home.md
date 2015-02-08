@@ -484,7 +484,9 @@ void
 
 The snapshot contains the latest code in master branch.
 
-Latest version: 0.2.3-SNAPSHOT
+Latest version: 0.2.4-SNAPSHOT
+
+**Note:** There maybe delay in updating this document, you can still find the snapshot version by checking https://github.com/intel-hadoop/gearpump/blob/master/version.sbt
 
 ```xml
 <repositories>
@@ -499,27 +501,27 @@ Latest version: 0.2.3-SNAPSHOT
 <dependency>
 <groupId>com.github.intel-hadoop</groupId>
 <artifactId>gearpump-core_2.11</artifactId>
-<version>0.2.3-SNAPSHOT</version>
+<version>0.2.4-SNAPSHOT</version>
 </dependency>
 <dependency>
 <groupId>com.github.intel-hadoop</groupId>
 <artifactId>gearpump-streaming_2.11</artifactId>
-<version>0.2.3-SNAPSHOT</version>
+<version>0.2.4-SNAPSHOT</version>
 </dependency>
 <dependency>
 <groupId>com.github.intel-hadoop</groupId>
 <artifactId>gearpump-rest_2.11</artifactId>
-<version>0.2.3-SNAPSHOT</version>
+<version>0.2.4-SNAPSHOT</version>
 </dependency>
 <dependency>
 <groupId>com.github.intel-hadoop</groupId>
 <artifactId>gearpump-external-kafka_2.11</artifactId>
-<version>0.2.3-SNAPSHOT</version>
+<version>0.2.4-SNAPSHOT</version>
 </dependency>
 <dependency>
 <groupId>com.github.intel-hadoop</groupId>
 <artifactId>gearpump-experiments-distributedshell_2.11</artifactId>
-<version>0.2.3-SNAPSHOT</version>
+<version>0.2.4-SNAPSHOT</version>
 </dependency>
 </dependencies>
 ```
@@ -527,8 +529,9 @@ Latest version: 0.2.3-SNAPSHOT
 ## Release package
 
 This contains latest release. 
+**Note:** There maybe delay in updating this document, you can still find the latest stable version by checking https://github.com/intel-hadoop/gearpump/releases .
 
-Latest version: 0.2.2
+Latest version: 0.2.3
 
 ```xml
 <repositories>
@@ -542,27 +545,27 @@ Latest version: 0.2.2
 <dependency>
 <groupId>com.github.intel-hadoop</groupId>
 <artifactId>gearpump-core_2.11</artifactId>
-<version>0.2.2</version>
+<version>0.2.3</version>
 </dependency>
 <dependency>
 <groupId>com.github.intel-hadoop</groupId>
 <artifactId>gearpump-streaming_2.11</artifactId>
-<version>0.2.2</version>
+<version>0.2.3</version>
 </dependency>
 <dependency>
 <groupId>com.github.intel-hadoop</groupId>
 <artifactId>gearpump-rest_2.11</artifactId>
-<version>0.2.2</version>
+<version>0.2.3</version>
 </dependency>
 <dependency>
 <groupId>com.github.intel-hadoop</groupId>
 <artifactId>gearpump-external-kafka_2.11</artifactId>
-<version>0.2.2</version>
+<version>0.2.3</version>
 </dependency>
 <dependency>
 <groupId>com.github.intel-hadoop</groupId>
 <artifactId>gearpump-experiments-distributedshell_2.11</artifactId>
-<version>0.2.2</version>
+<version>0.2.3</version>
 </dependency>
 </dependencies>
 ```
